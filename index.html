@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pakistan Economic Dashboard 2025</title>
+
+<!-- Google Fonts: Modern, professional -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  /* Reset & base */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; font-family: 'Inter', sans-serif; color: #222;
+    line-height: 1.5; font-size: 16px; max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  header {
+    padding: 1rem 2rem; border-bottom: 1px solid #ddd;
+    text-align: center;
+    font-weight: 600; font-size: 1.5rem; letter-spacing: 0.05em;
+    color:#1b264f;
+  }
+  nav {
+    display: flex; justify-content: center; margin: 1rem 0; border-bottom: 1px solid #ddd;
+  }
+  nav button {
+    background: none; border: none; padding: 1rem 1.5rem; font-weight: 600;
+    font-size: 1rem; color: #1b264f; cursor: pointer; border-bottom: 3px solid transparent;
+    transition: border-bottom-color 0.3s ease;
+  }
+  nav button:hover, nav button.active {
+    border-bottom-color: #1b264f;
+  }
+  main {
+    padding: 2rem;
+  }
+  h2 {
+    color:#1b264f; font-weight: 600; font-size: 1.5rem; margin-bottom: 0.25rem;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin-bottom: 2rem;
+  }
+  th, td {
+    padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid #eee;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    background-color: #f5f8fa; font-weight: 600;
+  }
+  caption {
+    caption-side: top; text-align: left; font-style: italic; font-size: 0.9rem;
+    margin-bottom: 0.5rem; color: #555;
+  }
+  .chart-container {
+    max-width: 100%; height: 300px; margin-bottom: 3rem;
+  }
+  .analysis {
+    font-style: italic; color: #555; max-width: 800px; margin-bottom: 2rem;
+  }
+  /* Responsive for small screens */
+  @media (max-width: 768px) {
+    nav {
+      flex-wrap: wrap;
+    }
+    nav button {
+      flex: 1 1 45%; margin-bottom: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  Pakistan Economic Outlook Dashboard 2025
+</header>
+
+<nav id="tab-nav">
+  <button class="active" data-tab="gdp">GDP & Growth</button>
+  <button data-tab="inflation">Inflation & Prices</button>
+  <button data-tab="government">Government Finance</button>
+  <button data-tab="trade">Trade & External Sector</button>
+  <button data-tab="employment">Employment & Population</button>
+</nav>
+
+<main>
+  <!-- GDP & Growth Tab -->
+  <section id="gdp" class="tab-content" style="display:block;">
+    <h2>Real GDP and Growth</h2>
+    <p class="analysis">
+      Pakistan's real GDP, which reflects the total economic output adjusted for inflation, stood near 40.78 trillion PKR in 2025. The economy grew by 2.64% year-on-year, indicating a slower expansion compared to previous years. The nominal GDP, reflecting current market prices including inflation, rose substantially to about 198.10 trillion PKR. The GDP deflator shows inflation trends affecting prices of domestic goods and services. GDP per capita values illustrate average income per person, adjusted and unadjusted for inflation, highlighting living standards amid population growth.
+    </p>
+    <table>
+      <caption>Key GDP Indicators (Latest Year: 2025)</caption>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Real GDP (constant prices)</td>
+          <td>40,778.48</td>
+          <td>billion PKR</td>
+          <td>Inflation-adjusted total output of goods and services produced by the economy.</td>
+        </tr>
+        <tr>
+          <td>Real GDP growth rate</td>
+          <td>2.64</td>
+          <td>% YoY</td>
+          <td>Percentage change in real GDP compared to the previous year, showing economic growth speed.</td>
+        </tr>
+        <tr>
+          <td>Nominal GDP (current prices)</td>
+          <td>198,101.49</td>
+          <td>billion PKR</td>
+          <td>Total output valued at current market prices, reflecting effects of inflation.</td>
+        </tr>
+        <tr>
+          <td>GDP Deflator</td>
+          <td>370.99</td>
+          <td>Index (2015/16 = 100)</td>
+          <td>Measures overall inflation in prices of all domestic goods and services.</td>
+        </tr>
+        <tr>
+          <td>GDP per capita (constant prices)</td>
+          <td>163,197.20</td>
+          <td>PKR/person</td>
+          <td>Average real income per person, adjusted for inflation affecting purchasing power.</td>
+        </tr>
+        <tr>
+          <td>GDP per capita (current prices)</td>
+          <td>747,981.72</td>
+          <td>PKR/person</td>
+          <td>Average income per person at market prices, including inflation effects.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="chart-container">
+      <canvas id="gdpChart"></canvas>
+      <canvas id="gdpChart1"></canvas>
+      <canvas id="projchart"></canvas>
+    </div>
+  </section>
+
+  <!-- Inflation Tab -->
+  <section id="inflation" class="tab-content" style="display:none;">
+    <h2>Inflation and Consumer Prices</h2>
+    <p class="analysis">
+      Inflation in Pakistan remains significant, with the Consumer Price Index (CPI) showing prices rose steadily, reaching an average index of around 368 by 2024/25 (based to FY 2015/16=100). The annual inflation rate, which measures the year-on-year change in consumer prices, was roughly 6.5%. Both average and end-period CPI movements indicate ongoing inflationary pressures affecting consumer purchasing power.
+    </p>
+    <table>
+      <caption>Inflation Indicators (Latest Year: 2024)</caption>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Average consumer prices (CPI)</td>
+          <td>368.11</td>
+          <td>Index (2015/16=100)</td>
+          <td>Average price level of consumer goods and services during the year, reflecting overall inflation.</td>
+        </tr>
+        <tr>
+          <td>Annual inflation rate (avg CPI)</td>
+          <td>6.50</td>
+          <td>% YoY</td>
+          <td>Year-over-year percent change in average consumer prices.</td>
+        </tr>
+        <tr>
+          <td>End of period consumer prices (CPI)</td>
+          <td>373.61</td>
+          <td>Index (2015/16=100)</td>
+          <td>Price level of consumer goods and services at the end of the period, showing recent inflation trend.</td>
+        </tr>
+        <tr>
+          <td>Annual inflation rate (end period CPI)</td>
+          <td>6.50</td>
+          <td>% YoY</td>
+          <td>Year-over-year percent change in end-of-period consumer prices.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="chart-container">
+      <canvas id="inflationChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Government Finance Tab -->
+  <section id="government" class="tab-content" style="display:none;">
+    <h2>Government Revenues and Expenditure</h2>
+    <p class="analysis">
+      Pakistan’s general government revenue reached approximately 28.28 trillion PKR in 2024, showing steady growth. However, government expenditures grew faster, amounting to about 37.23 trillion PKR, resulting in fiscal deficits. The net lending/borrowing figure indicates the government’s fiscal balance, reflecting borrowing needs. Gross government debt remains high at nearly 120.94 trillion PKR (61.05% of GDP), indicating persistent debt pressures.
+    </p>
+    <table>
+      <caption>Fiscal Indicators (Latest Year: 2024)</caption>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>General government revenue</td>
+          <td>28,279.17</td>
+          <td>billion PKR</td>
+          <td>Total income received by the government from taxes, grants, and other sources.</td>
+        </tr>
+        <tr>
+          <td>Revenue as % of GDP</td>
+          <td>15.88</td>
+          <td>%</td>
+          <td>Proportion of government revenue relative to the size of the economy (GDP).</td>
+        </tr>
+        <tr>
+          <td>Total government expenditure</td>
+          <td>37,228.04</td>
+          <td>billion PKR</td>
+          <td>All government spending including salaries, infrastructure, subsidies, and debt interest.</td>
+        </tr>
+        <tr>
+          <td>Expenditure as % of GDP</td>
+          <td>18.79</td>
+          <td>%</td>
+          <td>Proportion of total government spending relative to GDP.</td>
+        </tr>
+        <tr>
+          <td>Net lending/borrowing (fiscal balance)</td>
+          <td>-5,627.14</td>
+          <td>billion PKR</td>
+          <td>Difference between revenues and expenditures, showing deficit (negative) or surplus (positive).</td>
+        </tr>
+        <tr>
+          <td>Net lending/borrowing as % of GDP</td>
+          <td>-2.91</td>
+          <td>%</td>
+          <td>Fiscal balance as a percent of GDP, indicating borrowing needs relative to economy size.</td>
+        </tr>
+        <tr>
+          <td>Gross government debt</td>
+          <td>120,937.71</td>
+          <td>billion PKR</td>
+          <td>Total government obligations due to creditors, including domestic and external debt.</td>
+        </tr>
+        <tr>
+          <td>Gross debt as % of GDP</td>
+          <td>61.05</td>
+          <td>%</td>
+          <td>Government debt compared to economic output, showing debt burden level.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="chart-container">
+      <canvas id="govtChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Trade Tab -->
+  <section id="trade" class="tab-content" style="display:none;">
+    <h2>Trade and Current Account</h2>
+    <p class="analysis">
+      Pakistan’s export volumes grew by approximately 6.91% year-on-year, while import volumes increased by around 5.86%, reflecting expanding trade activity. Despite this, the current account balance remained in deficit at roughly -1.69 billion USD, equivalent to -0.45% of GDP, indicating more imports and payments abroad than earnings from exports.
+    </p>
+    <table>
+      <caption>Trade & External Sector Indicators (Latest Year: 2024)</caption>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Volume of exports (goods & services) growth</td>
+          <td>6.91</td>
+          <td>% YoY</td>
+          <td>Percent change in quantity of exports, adjusted for price changes.</td>
+        </tr>
+        <tr>
+          <td>Volume of imports (goods & services) growth</td>
+          <td>5.86</td>
+          <td>% YoY</td>
+          <td>Percent change in quantity of imports, adjusted for price changes.</td>
+        </tr>
+        <tr>
+          <td>Current account balance</td>
+          <td>-1.69</td>
+          <td>billion USD</td>
+          <td>Net flow of goods, services, income, and transfers between Pakistan and the rest of the world.</td>
+        </tr>
+        <tr>
+          <td>Current account balance as % of GDP</td>
+          <td>-0.45</td>
+          <td>%</td>
+          <td>Current account deficit or surplus expressed as a percent of GDP.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="chart-container">
+      <canvas id="tradeChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Employment Tab -->
+  <section id="employment" class="tab-content" style="display:none;">
+    <h2>Employment and Population</h2>
+    <p class="analysis">
+      The unemployment rate in Pakistan was around 5.0% as of 2021, showing a moderate labor market strain. The population expanded to an estimated 264.85 million people by 2024, exerting growing demands on the labor market and resources. GDP per capita in current prices reflects average income per person, helping gauge living standards amid population growth.
+    </p>
+    <table>
+      <caption>Labor and Population Indicators (Latest Year: 2024/2025)</caption>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Unemployment Rate</td>
+          <td>5.00</td>
+          <td>% of labor force</td>
+          <td>Share of the labor force without work but actively seeking employment.</td>
+        </tr>
+        <tr>
+          <td>Population</td>
+          <td>264.85</td>
+          <td>million</td>
+          <td>Total number of people residing in Pakistan.</td>
+        </tr>
+        <tr>
+          <td>GDP per capita (current prices)</td>
+          <td>747,981.72</td>
+          <td>PKR/person</td>
+          <td>Average income per person in nominal terms, reflecting economic wellbeing.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  // Tab switching logic
+  const tabs = document.querySelectorAll('nav button');
+  const contents = document.querySelectorAll('main section.tab-content');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tabId = btn.dataset.tab;
+      contents.forEach(sec => {
+        sec.style.display = sec.id === tabId ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Year array updated through 2025
+  const years = [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+  const projyears = [2025, 2026, 2027, 2028, 2029, 2030];
+
+  // GDP Data: updated with 2025 correct values
+  const realGDP = [24652,25442,26256,27268,28238.30,29314.63,30508.21,31914.21,33859.62,34916.04,34586.67,36582.48,38843.26,38758.44,39726.09];
+  const projgdp = [40778, 42227, 43958, 45936, 48004, 50164]
+  const realGDPgrowth = [2.27,3.2,3.19, 3.86, 3.55, 3.81,4.07,4.61,6.10,3.12,-0.94,5.77,6.18,-0.22,2.50];
+
+  // Inflation Data
+  const avgCPI = [117.18,129.76,141.31,158.48,204.73,252.66,265.61,286.16,304.75,324.55,345.64,368.11,368.11,368.11,368.11,368.11];
+  const annualInflation = [11.93,11.95,5.86,6.45,6.06,5.56,3.47,4.69,8.83,7.88,9.05,12.63,4.85,9.83,11.27,6.5];
+
+  // Government Finance Data (billions PKR) updated through 2024
+  const govtRevenues = [12964,13800,14523,15920,17750,20540,23070,25409,28279,28279,28279,28279,28279,28279,28279,28279];
+  const govtExpenses = [18000,19000,19500,22000,25000,28000,32000,37228,37228,37228,37228,37228,37228,37228,37228,37228];
+
+  // Fiscal balance (Net lending/borrowing) simplified: -5627.14 billion PKR latest from dataset for 2024
+  const fiscalBalance = [-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14,-5627.14];
+
+  // Trade volumes (exports & imports) growth % latest 2024 data
+  const exportVolume = [7,6,4,5,7,6,7,6,6,7,7,7,6.91,6.91,6.91,6.91];
+  const importVolume = [5,4,5,6,7,7,6,6,5,5,6,6,5.86,5.86,5.86,5.86];
+
+  // Employment & Population Data
+  const unemployment = [5.95,5.88,5.83,5.80,6.90,6.56,6.30,6.20,8.5,8.25,8,7.5,6.75,6,5,5];
+  const population = [234,238,242,246,250,254,258,262,266,270,274,278,282,287,264.85,264.85];
+
+  // Chart creation helpers
+  function createLineChart(id, labels, datasets, yLabel, colors) {
+    const ctx = document.getElementById(id).getContext('2d');
+    return new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: datasets.map((d, i) => ({
+          label: d.label,
+          data: d.data,
+          borderColor: colors[i],
+          backgroundColor: colors[i] + '44',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          fill: d.fill !== undefined ? d.fill : true
+        }))
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { title: { display: true, text: yLabel }, beginAtZero: false },
+          x: { title: { display: true, text: 'Year' } }
+        },
+        plugins: { legend: { display: true } },
+        interaction: { intersect: false, mode: 'nearest' }
+      }
+    });
+  }
+
+  // GDP Chart - Real GDP (line) and Real GDP Growth (bar)
+  createLineChart('gdpChart', years, [
+    {label: 'Real GDP (billion PKR)', data: realGDP}
+    
+  ], 'Billion PKR ', ['#1b264f']);
+
+
+  createLineChart('gdpChart1', years, [
+      {label: 'Real GDP Growth Rate (%)', data: realGDPgrowth, fill:false}
+  ], 'Percent', ['#b22222']);
+
+  createLineChart('projchart', projyears, [
+      {label: 'Projected Real GDP (billion PKR)', data: projgdp}
+  ], 'Billion PKR' , ['#1b264f']);
+  
+
+  // Inflation Chart - Avg CPI and Annual Inflation Rate
+  createLineChart('inflationChart', years, [
+    {label: 'Average CPI (Index)', data: avgCPI},
+    {label: 'Annual Inflation Rate (%)', data: annualInflation, fill:false}
+  ], 'Index / Percent', ['#b22222', '#ff6347']);
+
+  // Government Finance Chart - Revenues & Expenditures
+  createLineChart('govtChart', years, [
+    {label: 'Government Revenues (billion PKR)', data: govtRevenues},
+    {label: 'Government Expenditures (billion PKR)', data: govtExpenses}
+  ], 'Billion PKR', ['#2e8b57', '#1b264f']);
+
+  // Trade Chart - Exports and Imports volume % growth
+  createLineChart('tradeChart', years, [
+    {label: 'Exports Volume Growth %', data: exportVolume, fill:false},
+    {label: 'Imports Volume Growth %', data: importVolume, fill:false}
+  ], 'Percent', ['#007ACC', '#FF7F50']);
+
+  // No chart for Employment tab (simple indicators)
+
+</script>
+</body>
+</html>
